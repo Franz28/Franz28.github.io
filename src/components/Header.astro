@@ -1,0 +1,51 @@
+---
+import Container from './Container.astro';
+import ThemeToggle from './ThemeToggle.astro';
+import { navigation, site } from '@/data/site';
+import { isActivePath } from '@/lib/paths';
+
+const currentPath = Astro.url.pathname;
+const isHome = isActivePath('/', currentPath);
+---
+
+<header class="border-b border-rule">
+  <Container class="flex flex-wrap items-center justify-between gap-x-10 gap-y-3 py-5 sm:py-6">
+    <a
+      href="/"
+      class="font-serif text-lg font-semibold tracking-display text-ink transition-colors hover:text-accent"
+      aria-current={isHome ? 'page' : undefined}
+    >
+      {site.name}
+    </a>
+
+    <div class="flex items-center sm:order-last">
+      <ThemeToggle />
+    </div>
+
+    <nav aria-label="Primary" class="order-last w-full sm:order-none sm:ml-auto sm:w-auto">
+      <ul class="flex flex-wrap gap-x-6 gap-y-2 font-sans text-sm">
+        {
+          navigation.map((item) => {
+            const active = isActivePath(item.href, currentPath);
+            return (
+              <li>
+                <a
+                  href={item.href}
+                  aria-current={active ? 'page' : undefined}
+                  class:list={[
+                    'transition-colors hover:text-ink',
+                    active
+                      ? 'text-ink underline decoration-accent decoration-1 underline-offset-[0.45em]'
+                      : 'text-ink-muted',
+                  ]}
+                >
+                  {item.label}
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </nav>
+  </Container>
+</header>

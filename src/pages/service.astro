@@ -1,0 +1,40 @@
+---
+import DatedList from '@/components/DatedList.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import Section from '@/components/Section.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getSorted, type ServiceEntry } from '@/lib/content';
+
+const service = await getSorted('service');
+
+const groups: Array<{ category: ServiceEntry['data']['category']; title: string }> = [
+  { category: 'committee', title: 'Conference committees' },
+  { category: 'review', title: 'Peer review' },
+  { category: 'evaluation', title: 'Evaluation committees' },
+  { category: 'examination', title: 'Thesis examination' },
+  { category: 'leadership', title: 'Academic leadership' },
+  { category: 'community', title: 'Community' },
+];
+
+const sections = groups
+  .map((group) => ({
+    ...group,
+    items: service.filter((s) => s.data.category === group.category).map((s) => s.data),
+  }))
+  .filter((group) => group.items.length > 0);
+---
+
+<BaseLayout
+  title="Academic Service"
+  description="Academic service of Franz Mayr: conference committees, peer review, evaluation committees and academic leadership."
+>
+  <PageHeader title="Academic Service" />
+
+  {
+    sections.map((section) => (
+      <Section title={section.title} id={section.category}>
+        <DatedList items={section.items} />
+      </Section>
+    ))
+  }
+</BaseLayout>

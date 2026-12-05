@@ -1,0 +1,105 @@
+---
+import DatedList from '@/components/DatedList.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import Section from '@/components/Section.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getSorted } from '@/lib/content';
+
+const [experience, education, affiliations, distinctions] = await Promise.all([
+  getSorted('experience'),
+  getSorted('education'),
+  getSorted('affiliations'),
+  getSorted('distinctions'),
+]);
+---
+
+<BaseLayout
+  title="CV"
+  description="Curriculum vitae of Franz Mayr, PhD: experience, education, affiliations and distinctions."
+>
+  <PageHeader title="Curriculum Vitae">
+    <p class="mt-5 max-w-measure text-ink-muted">
+      Publications, teaching and academic service are listed on their own pages:{' '}
+      <a href="/publications/" class="link">publications</a>,{' '}
+      <a href="/teaching/" class="link">teaching</a> and{' '}
+      <a href="/service/" class="link">service</a>.
+    </p>
+  </PageHeader>
+
+  <Section title="Affiliations" id="affiliations">
+    <DatedList items={affiliations.map((a) => a.data)} />
+  </Section>
+
+  <Section title="Experience" id="experience">
+    <ol class="space-y-7">
+      {
+        experience.map(({ data }) => (
+          <li class="grid gap-x-6 gap-y-0.5 sm:grid-cols-[7.5rem_1fr]">
+            <span class="pt-[0.3rem] font-mono text-2xs text-ink-subtle">{data.period}</span>
+            <div class="max-w-measure">
+              <h3 class="text-ink">
+                <span class="font-medium">{data.role}</span>
+                <span class="text-ink-muted">
+                  {' '}
+                  ·{' '}
+                  {data.url ? (
+                    <a href={data.url} class="link">
+                      {data.organization}
+                    </a>
+                  ) : (
+                    data.organization
+                  )}
+                </span>
+              </h3>
+              {data.location && (
+                <p class="font-sans text-xs text-ink-subtle">{data.location}</p>
+              )}
+              {data.points.length > 0 && (
+                <ul class="mt-2 space-y-1 text-sm text-ink-muted">
+                  {data.points.map((point) => (
+                    <li>{point}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </Section>
+
+  <Section title="Education" id="education">
+    <ol class="space-y-7">
+      {
+        education.map(({ data }) => (
+          <li class="grid gap-x-6 gap-y-0.5 sm:grid-cols-[7.5rem_1fr]">
+            <span class="pt-[0.3rem] font-mono text-2xs text-ink-subtle">{data.period}</span>
+            <div class="max-w-measure">
+              <h3 class="font-medium text-ink">{data.degree}</h3>
+              <p class="text-sm text-ink-muted">{data.institution}</p>
+              {data.thesis && (
+                <p class="mt-1.5 text-sm text-ink-muted">
+                  Thesis:{' '}
+                  <span class="italic" lang={data.thesisTranslation ? 'es' : undefined}>
+                    {data.thesis}
+                  </span>
+                  {data.thesisTranslation && <> ({data.thesisTranslation})</>}
+                  {data.supervisor && <>. Supervisor: {data.supervisor}.</>}
+                </p>
+              )}
+              {data.note && <p class="mt-1 font-sans text-xs text-ink-subtle">{data.note}</p>}
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </Section>
+
+  <Section title="Distinctions" id="distinctions">
+    <DatedList items={distinctions.map((d) => d.data)} showOriginal />
+  </Section>
+
+  <Section title="Languages" id="languages">
+    <p class="text-ink">English and Spanish</p>
+  </Section>
+</BaseLayout>

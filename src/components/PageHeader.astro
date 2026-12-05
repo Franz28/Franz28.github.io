@@ -1,0 +1,14 @@
+---
+export interface Props {
+  title: string;
+  description?: string | undefined;
+}
+
+const { title, description } = Astro.props;
+---
+
+<header class="pt-section pb-10 sm:pb-14">
+  <h1 class="text-3xl font-medium tracking-display text-ink">{title}</h1>
+  {description && <p class="mt-5 max-w-measure text-lg text-ink-muted">{description}</p>}
+  <slot />
+</header>

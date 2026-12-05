@@ -1,0 +1,91 @@
+# Courses taught at Universidad ORT Uruguay (CVUy; Generative AI from the most recent CV).
+
+# Graduate --------------------------------------------------------------------------
+- id: deep-learning-large-data
+  title: Deep Learning with Large Volumes of Data
+  originalTitle: Deep Learning con Grandes Volúmenes de Datos
+  level: graduate
+  programs: [Specialization Diploma in Big Data Analytics, Specialization Diploma in Artificial Intelligence]
+  role: instructor
+  order: 1
+
+- id: intelligent-agents
+  title: Intelligent Agents
+  originalTitle: Agentes Inteligentes
+  level: graduate
+  programs: [Specialization Diploma in Artificial Intelligence]
+  role: instructor
+  order: 2
+
+- id: multi-agent-systems
+  title: Multi-Agent Systems
+  originalTitle: Sistemas Multiagente
+  level: graduate
+  programs: [Specialization Diploma in Artificial Intelligence]
+  role: instructor
+  order: 3
+
+- id: deep-learning-workshop
+  title: Deep Learning Workshop
+  originalTitle: Taller de Deep Learning
+  level: graduate
+  programs: [Specialization Diploma in Artificial Intelligence]
+  role: instructor
+  order: 4
+
+- id: ai-workshop
+  title: Artificial Intelligence Workshop
+  originalTitle: Taller de Inteligencia Artificial
+  level: graduate
+  programs: [Specialization Diploma in Artificial Intelligence]
+  role: instructor
+  order: 5
+
+- id: generative-ai
+  title: Generative AI
+  originalTitle: Inteligencia Artificial Generativa
+  level: graduate
+  programs: [Postgraduate program in Artificial Intelligence]
+  role: instructor
+  order: 6
+
+# Undergraduate ---------------------------------------------------------------------
+- id: artificial-intelligence
+  title: Artificial Intelligence
+  originalTitle: Inteligencia Artificial
+  level: undergraduate
+  programs: [Systems Engineering]
+  role: instructor
+  order: 1
+
+- id: ml-intelligent-systems
+  title: Machine Learning for Intelligent Systems
+  originalTitle: Machine Learning para Sistemas Inteligentes
+  level: undergraduate
+  programs: [Systems Engineering]
+  role: instructor
+  order: 2
+
+- id: data-structures-1
+  title: Data Structures and Algorithms I
+  originalTitle: Estructuras de Datos y Algoritmos I
+  level: undergraduate
+  programs: [Systems Engineering]
+  role: assistant
+  order: 3
+
+- id: data-structures-2
+  title: Data Structures and Algorithms II
+  originalTitle: Estructuras de Datos y Algoritmos II
+  level: undergraduate
+  programs: [Systems Engineering]
+  role: assistant
+  order: 4
+
+- id: linear-algebra
+  title: Linear Algebra
+  originalTitle: Álgebra Lineal
+  level: undergraduate
+  programs: [Systems Engineering]
+  role: assistant
+  order: 5

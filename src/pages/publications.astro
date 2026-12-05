@@ -1,0 +1,50 @@
+---
+import PageHeader from '@/components/PageHeader.astro';
+import PublicationItem from '@/components/PublicationItem.astro';
+import Section from '@/components/Section.astro';
+import { scholar } from '@/data/site';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getPublicationsByType } from '@/lib/content';
+import { publicationTypeLabels } from '@/lib/publication-types';
+
+const groups = await getPublicationsByType();
+---
+
+<BaseLayout
+  title="Publications"
+  description="Publications by Franz Mayr: journal articles, conference and workshop papers, preprints and theses."
+>
+  <PageHeader title="Publications">
+    <p class="mt-5 max-w-measure text-ink-muted">
+      Grouped by type and listed from most recent. Magazine articles and reports are not
+      peer-reviewed. Citation metrics are available on{' '}
+      <a href={scholar.href} class="link">{scholar.label}</a>.
+    </p>
+    <nav aria-label="Publication types" class="mt-6">
+      <ul class="flex flex-wrap gap-x-5 gap-y-2 font-sans text-sm">
+        {
+          groups.map(([type, items]) => (
+            <li>
+              <a href={`#${type}`} class="link text-ink-muted">
+                {publicationTypeLabels[type]}
+              </a>
+              <span class="ml-1 font-mono text-2xs text-ink-subtle">{items.length}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </PageHeader>
+
+  {
+    groups.map(([type, items]) => (
+      <Section title={publicationTypeLabels[type]} id={type}>
+        <div class="max-w-measure divide-y divide-rule">
+          {items.map((publication) => (
+            <PublicationItem publication={publication} anchor />
+          ))}
+        </div>
+      </Section>
+    ))
+  }
+</BaseLayout>

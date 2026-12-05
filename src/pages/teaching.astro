@@ -1,0 +1,86 @@
+---
+import { getCollection } from 'astro:content';
+import PageHeader from '@/components/PageHeader.astro';
+import Section from '@/components/Section.astro';
+import SupervisionItem from '@/components/SupervisionItem.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getCourses, type Course } from '@/lib/content';
+
+const [graduate, undergraduate, supervision] = await Promise.all([
+  getCourses('graduate'),
+  getCourses('undergraduate'),
+  getCollection('supervision'),
+]);
+
+const bySort = (a: (typeof supervision)[number], b: (typeof supervision)[number]) =>
+  b.data.sort - a.data.sort;
+const masters = supervision.filter((s) => s.data.level === 'masters').sort(bySort);
+const undergraduateTheses = supervision.filter((s) => s.data.level === 'undergraduate').sort(bySort);
+
+const courseGroups: Array<{ id: string; title: string; courses: Course[] }> = [
+  { id: 'graduate-courses', title: 'Graduate', courses: graduate },
+  { id: 'undergraduate-courses', title: 'Undergraduate', courses: undergraduate },
+];
+---
+
+<BaseLayout
+  title="Teaching"
+  description="Teaching and thesis supervision of Franz Mayr at Universidad ORT Uruguay."
+>
+  <PageHeader title="Teaching">
+    <div class="mt-5 max-w-measure space-y-4 text-ink-muted">
+      <p>
+        I have taught at Universidad ORT Uruguay since 2015, in undergraduate engineering and in
+        graduate programs in artificial intelligence and big data, and continue to teach part-time
+        in its Artificial Intelligence department. As Associate Professor and
+        Academic Coordinator (2021–2025), I co-directed the postgraduate program in Artificial
+        Intelligence and took part in planning, coordinating and teaching graduate courses on
+        machine learning, deep learning, reinforcement learning and generative AI, including
+        curriculum design and course materials.
+      </p>
+      <p>
+        I received the Teaching Excellence Award of the Faculty of Engineering in 2023, and have
+        supervised or co-supervised sixteen defended theses: eight master's and eight undergraduate.
+      </p>
+    </div>
+  </PageHeader>
+
+  <Section title="Courses" id="courses">
+    <div class="space-y-10">
+      {
+        courseGroups.map((group) => (
+          <div>
+            <h3 id={group.id} class="mb-4 font-sans text-sm font-medium text-ink">
+              {group.title}
+            </h3>
+            <ul class="max-w-measure divide-y divide-rule border-y border-rule">
+              {group.courses.map((course) => (
+                <li class="flex items-baseline justify-between gap-x-6 py-3">
+                  <div class="min-w-0">
+                    <p class="text-ink">{course.data.title}</p>
+                    <p class="text-sm text-ink-muted">{course.data.programs.join('; ')}</p>
+                  </div>
+                  <p class="shrink-0 font-sans text-xs text-ink-subtle">
+                    {course.data.role === 'instructor' ? 'Instructor' : 'Teaching assistant'}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </Section>
+
+  <Section title="Master's theses" id="masters-theses">
+    <ul class="divide-y divide-rule">
+      {masters.map((thesis) => <SupervisionItem thesis={thesis} />)}
+    </ul>
+  </Section>
+
+  <Section title="Undergraduate theses" id="undergraduate-theses">
+    <ul class="divide-y divide-rule">
+      {undergraduateTheses.map((thesis) => <SupervisionItem thesis={thesis} />)}
+    </ul>
+  </Section>
+</BaseLayout>

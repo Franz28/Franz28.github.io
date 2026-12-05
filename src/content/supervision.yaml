@@ -1,0 +1,185 @@
+# Completed thesis supervision at Universidad ORT Uruguay (CVUy), checked against the
+# official thesis records (ORT RAD and ANII REDI repositories), which `link` points to.
+# Original titles are kept; Spanish titles have an English `translatedTitle`.
+# role: supervisor (sole or principal) | co-supervisor (equal standing)
+
+# Master's --------------------------------------------------------------------------
+- id: retina-pathologies
+  title: Estudio de técnicas de aprendizaje automático para la detección de patologías de retina
+  translatedTitle: A study of machine learning techniques for the detection of retinal pathologies
+  students: [Francisco Misa, Valentin Otte]
+  level: masters
+  program: Master in Big Data
+  period: 2024–2025
+  sort: 2025
+  role: co-supervisor
+  coSupervisor: Sergio Yovine
+
+- id: text-to-sql
+  title: Un Estudio de Text-to-SQL con Grandes Modelos de Lenguaje
+  translatedTitle: A study of text-to-SQL with large language models
+  students: [Gonzalo Rodrigo de Leon Fariña, Martín Pablo Ljubicic Román, Joaquín Oldán Motta]
+  level: masters
+  program: Master in Big Data
+  period: 2023–2024
+  sort: 2024.2
+  role: supervisor
+  link: https://hdl.handle.net/20.500.11968/7029
+
+- id: geometric-deep-learning
+  title: 'Deep Learning geométrico y redes neuronales orientadas a grafos: estado del arte y aplicaciones'
+  translatedTitle: 'Geometric deep learning and graph neural networks: state of the art and applications'
+  students: [Juan Emilio Gabito Decuadra, María Cecilia Gonzalez Alvarez, Marcelo Eduardo Guelfi Rodas]
+  level: masters
+  program: Master in Big Data
+  period: 2023–2024
+  sort: 2024.1
+  role: supervisor
+  link: https://hdl.handle.net/20.500.11968/7028
+
+- id: synthetic-data-augmentation
+  title: Assessment of data augmentation techniques with synthetic images in uncommon datasets cases
+  students: [Andrés Mauricio Repetto Ferrero, Federico de León Moreira]
+  level: masters
+  program: Master in Big Data
+  period: 2022–2023
+  sort: 2023.2
+  role: supervisor
+  link: https://hdl.handle.net/20.500.11968/6579
+
+- id: hydroponics-optimization
+  title: Optimización de sistemas hidropónicos basados en Inteligencia Artificial
+  translatedTitle: Optimization of hydroponic systems based on artificial intelligence
+  students: [Mateus Würth]
+  level: masters
+  program: Master in Engineering
+  period: 2022–2023
+  sort: 2023.1
+  role: co-supervisor
+  coSupervisor: Sergio Yovine
+  link: https://hdl.handle.net/20.500.11968/6438
+
+- id: pdfa-learning-performance
+  title: An approach for improving the performance of learning probabilistic deterministic finite automata
+  students: [Federico Pan Suarez]
+  level: masters
+  program: Master in Engineering
+  period: 2021–2023
+  sort: 2023
+  role: co-supervisor
+  coSupervisor: Sergio Yovine
+  link: https://hdl.handle.net/20.500.11968/6426
+
+- id: document-processing
+  title: Procesamiento de Documentos Basado en Técnicas de Aprendizaje Automático
+  translatedTitle: Document processing based on machine learning techniques
+  students: [Ignacio Fiori, Nicolás Eiris, Sebastián Otte]
+  level: masters
+  program: Master in Big Data
+  period: 2021–2022
+  sort: 2022
+  role: supervisor
+
+- id: batch-reinforcement-learning
+  title: Análisis e implementación de técnicas de "Batch Reinforcement Learning" pasivo para aplicación sobre casos reales
+  translatedTitle: Analysis and implementation of passive batch reinforcement learning techniques for real-world cases
+  students: [Mariana Derderian Dostourian, José Germán Milano Taibo, Bruno Luis Mottini d'Oliveira]
+  level: masters
+  program: Master in Big Data
+  period: 2020–2021
+  sort: 2021
+  role: co-supervisor
+  coSupervisor: Sergio Yovine
+
+# Undergraduate ---------------------------------------------------------------------
+  link: https://hdl.handle.net/20.500.11968/4501
+- id: transformer-attention-cfg
+  title: Exploring Attention Patterns and Neural Activations in Transformer Architectures for Sequence Classification in Context Free Grammars
+  students: [Matías Molinolo]
+  level: undergraduate
+  program: Systems Engineering
+  period: 2023–2024
+  sort: 2024.2
+  role: co-supervisor
+  coSupervisor: Sergio Yovine
+  link: https://hdl.handle.net/20.500.12381/3656
+
+- id: active-regular-inference-evaluation
+  title: Analysis, Evaluation and Improvement of Active Regular Inference Algorithms for Neural Sequence Acceptors
+  students: [Juan Pedro da Silva, Martín Iturbide, Alejo Garat]
+  level: undergraduate
+  program: Systems Engineering
+  period: 2023–2024
+  sort: 2024.1
+  role: co-supervisor
+  coSupervisor: Sergio Yovine
+  award: First Place, National Academy of Engineering of Uruguay (ANIU), competition for undergraduate and postgraduate engineering projects, Systems category, 2024
+  link: https://hdl.handle.net/20.500.12381/3626
+
+- id: regular-inference-large-alphabets
+  title: Active Learning Over Large Alphabets
+  students: [Federico Vilensky]
+  level: undergraduate
+  program: Systems Engineering
+  period: 2021–2022
+  sort: 2022.2
+  role: co-supervisor
+  coSupervisor: Sergio Yovine
+  link: https://hdl.handle.net/20.500.12381/2373
+
+- id: autonomous-hydroponics
+  title: Diseño y construcción de un sistema biológico, hidropónico y autónomo basado en inteligencia artificial
+  translatedTitle: Design and construction of a biological, hydroponic and autonomous system based on artificial intelligence
+  students: [Mateus Würth]
+  level: undergraduate
+  program: Systems Engineering
+  period: 2021–2022
+  sort: 2022.1
+  role: co-supervisor
+  coSupervisor: Sergio Yovine
+  link: https://rad.ort.edu.uy/items/6cb3fd1a-d032-4051-a0ce-c41659943a30
+
+- id: regular-inference-runtime
+  title: Mejora del tiempo de ejecución de algoritmos de inferencia regular
+  translatedTitle: Improving the running time of regular inference algorithms
+  students: [Alejandro Rodríguez Reche]
+  level: undergraduate
+  program: Systems Engineering
+  period: 2020–2021
+  sort: 2021
+  role: co-supervisor
+  coSupervisor: Sergio Yovine
+  link: https://hdl.handle.net/20.500.11968/6380
+
+- id: nfa-inference-rnn
+  title: Non-deterministic automata inference from Recurrent Neural Networks
+  students: [Pablo Martín Morales Jaurena, Sebastián Uriarte Güimil]
+  level: undergraduate
+  program: Systems Engineering
+  period: '2020'
+  sort: 2020.2
+  role: supervisor
+  link: https://hdl.handle.net/20.500.11968/4432
+
+- id: pdfa-extraction-active-learning
+  title: Active learning techniques for probabilistic deterministic finite automata extraction from language models
+  students: [Federico Pan Suarez]
+  level: undergraduate
+  program: Systems Engineering
+  period: '2020'
+  sort: 2020.1
+  role: co-supervisor
+  coSupervisor: Sergio Yovine
+  link: https://hdl.handle.net/20.500.11968/4472
+
+- id: counterexample-search
+  title: Búsqueda inteligente de contraejemplos para la inferencia de lenguajes
+  translatedTitle: Intelligent counterexample search for language inference
+  students: [Kevin Mathias Chacón Levin, Diego Ignacio Zuluaga González]
+  level: undergraduate
+  program: Software Engineering
+  period: '2018'
+  sort: 2018
+  role: co-supervisor
+  coSupervisor: Sergio Yovine
+  link: https://hdl.handle.net/20.500.11968/3873

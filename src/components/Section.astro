@@ -1,0 +1,22 @@
+---
+/*
+ * Editorial section: a small label in a narrow left column on wide screens,
+ * stacked above the content on small screens.
+ */
+export interface Props {
+  title: string;
+  id: string;
+}
+
+const { title, id } = Astro.props;
+---
+
+<section
+  aria-labelledby={id}
+  class="grid gap-4 border-t border-rule py-10 sm:py-12 md:grid-cols-[11rem_1fr] md:gap-10"
+>
+  <h2 id={id} class="label pt-1">{title}</h2>
+  <div class="min-w-0">
+    <slot />
+  </div>
+</section>

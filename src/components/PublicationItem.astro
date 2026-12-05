@@ -1,0 +1,77 @@
+---
+import { authorAliases } from '@/data/site';
+import type { Publication } from '@/lib/content';
+import { resolveLinks } from '@/lib/links';
+
+export interface Props {
+  publication: Publication;
+  headingLevel?: 'h2' | 'h3' | 'h4';
+  /** Compact form: short venue label instead of the full citation. */
+  compact?: boolean;
+  /** Add an `id` so other pages can link to this entry. */
+  anchor?: boolean;
+}
+
+const { publication, headingLevel = 'h3', compact = false, anchor = false } = Astro.props;
+const { title, translatedTitle, authors, venue, venueShort, details, year, note, award, links } =
+  publication.data;
+const resolvedLinks = resolveLinks(links);
+const Heading = headingLevel;
+const isSelf = (author: string) => authorAliases.includes(author);
+---
+
+<article id={anchor ? publication.id : undefined} class="scroll-mt-8 py-5 first:pt-0 last:pb-0">
+  <Heading class="text-lg leading-snug font-medium text-ink" lang={translatedTitle ? 'es' : undefined}>
+    {title}
+  </Heading>
+  {translatedTitle && <p class="mt-1 text-sm text-ink-muted italic">{translatedTitle}</p>}
+  <p class="mt-1.5 text-sm text-ink-muted">
+    {
+      authors.map((author, index) => (
+        <>
+          <span class:list={[isSelf(author) && 'font-medium text-ink']}>{author}</span>
+          {index < authors.length - 1 && ', '}
+        </>
+      ))
+    }
+  </p>
+  <p class="mt-1 text-sm text-ink-muted">
+    {
+      compact ? (
+        <>
+          <span class="italic">{venueShort ?? venue}</span>, {year}
+        </>
+      ) : (
+        <>
+          <span class="italic">{venue}</span>
+          {details
+            ? `. ${details}${details.includes(String(year)) ? '' : ` ${year}.`}`
+            : `, ${year}.`}
+        </>
+      )
+    }
+  </p>
+  {
+    !compact && note && <p class="mt-1 text-sm text-ink-subtle">{note}</p>
+  }
+  {
+    award && (
+      <p class="mt-1.5 font-sans text-xs text-ink-muted">
+        <span class="text-accent">Award</span> · {award}
+      </p>
+    )
+  }
+  {
+    resolvedLinks.length > 0 && (
+      <ul class="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 font-sans text-xs" aria-label="Links">
+        {resolvedLinks.map((link) => (
+          <li>
+            <a href={link.href} class="link text-ink-muted">
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</article>

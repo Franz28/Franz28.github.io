@@ -1,0 +1,103 @@
+---
+import { getCollection, render } from 'astro:content';
+import DatedList from '@/components/DatedList.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import Section from '@/components/Section.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getPublications, getResearchAreas, getSorted } from '@/lib/content';
+
+const [areas, publications, projects, visits, presentations] = await Promise.all([
+  getResearchAreas(),
+  getPublications(),
+  getCollection('projects'),
+  getSorted('visits'),
+  getSorted('presentations'),
+]);
+
+const sections = await Promise.all(
+  areas.map(async (area) => ({
+    area,
+    Content: (await render(area)).Content,
+    publications: publications.filter(
+      (p) => p.data.peerReviewed && p.data.areas.some((a) => a.id === area.id),
+    ),
+    projects: projects
+      .filter((p) => p.data.areas.some((a) => a.id === area.id))
+      .sort((a, b) => b.data.sort - a.data.sort),
+  })),
+);
+---
+
+<BaseLayout
+  title="Research"
+  description="Research of Franz Mayr on formal verification and model extraction, neural network interpretability, trustworthy AI and intelligent agents, and privacy-preserving machine learning."
+>
+  <PageHeader
+    title="Research"
+    description="I study neural systems with the tools of formal methods: extracting models that can be inspected, checking them against specifications, and evaluating behavior with stated guarantees."
+  />
+
+  {
+    sections.map(({ area, Content, publications, projects }) => (
+      <section
+        id={area.id}
+        aria-labelledby={`${area.id}-title`}
+        class="scroll-mt-8 border-t border-rule py-12 sm:py-14"
+      >
+        <h2 id={`${area.id}-title`} class="text-2xl font-medium tracking-display text-ink">
+          {area.data.title}
+        </h2>
+        <p class="mt-3 max-w-measure text-lg text-ink-muted">{area.data.summary}</p>
+        <div class="prose mt-6">
+          <Content />
+        </div>
+
+        {(publications.length > 0 || projects.length > 0) && (
+          <div class="mt-9 max-w-measure space-y-8">
+            {publications.length > 0 && (
+              <div>
+                <h3 class="label">Related publications</h3>
+                <ul class="mt-3 space-y-2 text-sm">
+                  {publications.map((p) => (
+                    <li>
+                      <a href={`/publications/#${p.id}`} class="link text-ink">
+                        {p.data.title}
+                      </a>
+                      <span class="text-ink-subtle">
+                        {' '}
+                        · {p.data.venueShort ?? p.data.venue}, {p.data.year}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {projects.length > 0 && (
+              <div>
+                <h3 class="label">Projects and software</h3>
+                <ul class="mt-3 space-y-2 text-sm">
+                  {projects.map((p) => (
+                    <li>
+                      <a href={`/projects/#${p.id}`} class="link text-ink">
+                        {p.data.title}
+                      </a>
+                      <span class="text-ink-subtle"> · {p.data.period}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        )}
+      </section>
+    ))
+  }
+
+  <Section title="Research visits" id="visits">
+    <DatedList items={visits.map((v) => v.data)} />
+  </Section>
+
+  <Section title="Presentations" id="presentations">
+    <DatedList items={presentations.map((p) => p.data)} />
+  </Section>
+</BaseLayout>

@@ -1,0 +1,69 @@
+# Awards and distinctions. `highlight: true` entries appear on the homepage.
+# Award names follow the most recent CV; awards listed only in CVUy are translated
+# from Spanish, with the original name in `originalTitle`.
+
+- id: best-phd-thesis-pedeciba-2025
+  period: '2025'
+  sort: 2025
+  title: Best PhD Thesis in Informatics 2025
+  detail: PEDECIBA
+  highlight: true
+
+- id: aniu-phd-thesis-2024
+  period: '2024'
+  sort: 2024
+  title: First Place, PhD Thesis 2024
+  originalTitle: Premio al primer puesto 2024 Tesis de Doctorado ANIU
+  detail: National Academy of Engineering of Uruguay (ANIU), PhD thesis competition in Informatics
+  highlight: true
+
+- id: phd-honor-mention
+  period: '2024'
+  sort: 2023.9
+  title: PhD in Informatics with Honor Mention
+  detail: Universidad de la República – PEDECIBA
+
+- id: teaching-excellence-2023
+  period: '2023'
+  sort: 2023
+  title: Teaching Excellence Award
+  originalTitle: Premio a la Excelencia Docente
+  detail: Faculty of Engineering, Universidad ORT Uruguay
+  highlight: true
+
+- id: aniu-masters-thesis-2020
+  period: '2020'
+  sort: 2020
+  title: First Place, Master's Thesis 2020
+  originalTitle: Premio al primer puesto 2020 Tesis de Maestría ANIU
+  detail: National Academy of Engineering of Uruguay (ANIU), master's thesis competition in Informatics
+  highlight: true
+
+- id: mec-best-masters-thesis-2019
+  period: '2019'
+  sort: 2019
+  title: Best Master of Engineering Thesis 2019
+  originalTitle: Mejor tesis de Maestría en Ingeniería 2019
+  detail: Ministry of Education and Culture, Uruguay
+  highlight: true
+
+- id: ort-academic-performance-2018
+  period: '2018'
+  sort: 2018
+  title: Academic Performance Award
+  originalTitle: Premio al Desempeño Académico
+  detail: Universidad ORT Uruguay, awarded with the degree in Systems Engineering
+
+- id: aniu-undergraduate-project-2017
+  period: '2017'
+  sort: 2017
+  title: First Place, Undergraduate Projects 2017
+  originalTitle: Premio al primer puesto 2017 proyectos de grado ANIU
+  detail: National Academy of Engineering of Uruguay (ANIU), competition for final degree projects, for the Systems Engineering thesis
+
+- id: ort-academic-performance-2016
+  period: '2016'
+  sort: 2016
+  title: Academic Performance Award
+  originalTitle: Premio al Desempeño Académico
+  detail: Faculty of Engineering Bernard Wand-Polak, Universidad ORT Uruguay, awarded with the degree in Software Engineering

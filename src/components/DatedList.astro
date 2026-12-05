@@ -1,0 +1,41 @@
+---
+/*
+ * A list of dated entries with the period in a narrow left column,
+ * used for distinctions, service, affiliations and visits.
+ */
+export interface DatedItem {
+  period: string;
+  title: string;
+  detail?: string | undefined;
+  originalTitle?: string | undefined;
+}
+
+export interface Props {
+  items: readonly DatedItem[];
+  /** Show the original (untranslated) title beneath the title. */
+  showOriginal?: boolean;
+  /** Show the secondary `detail` line. */
+  showDetail?: boolean;
+}
+
+const { items, showOriginal = false, showDetail = true } = Astro.props;
+---
+
+<ul class="space-y-4">
+  {
+    items.map((item) => (
+      <li class="grid gap-x-6 gap-y-0.5 sm:grid-cols-[7.5rem_1fr]">
+        <span class="pt-[0.3rem] font-mono text-2xs text-ink-subtle">{item.period}</span>
+        <div>
+          <p class="leading-snug text-ink">{item.title}</p>
+          {showDetail && item.detail && <p class="mt-0.5 text-sm text-ink-muted">{item.detail}</p>}
+          {showOriginal && item.originalTitle && (
+            <p class="text-sm text-ink-subtle italic" lang="es">
+              {item.originalTitle}
+            </p>
+          )}
+        </div>
+      </li>
+    ))
+  }
+</ul>

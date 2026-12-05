@@ -1,0 +1,31 @@
+---
+import PageHeader from '@/components/PageHeader.astro';
+import ProjectItem from '@/components/ProjectItem.astro';
+import Section from '@/components/Section.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getProjects } from '@/lib/content';
+
+const [funded, software] = await Promise.all([getProjects('funded'), getProjects('software')]);
+---
+
+<BaseLayout
+  title="Projects"
+  description="Funded research projects and open-source software by Franz Mayr."
+>
+  <PageHeader
+    title="Projects"
+    description="Funded research projects I have taken part in, and research software I have co-developed."
+  />
+
+  <Section title="Funded research" id="funded">
+    <div class="divide-y divide-rule">
+      {funded.map((project) => <ProjectItem project={project} />)}
+    </div>
+  </Section>
+
+  <Section title="Software" id="software">
+    <div class="divide-y divide-rule">
+      {software.map((project) => <ProjectItem project={project} />)}
+    </div>
+  </Section>
+</BaseLayout>

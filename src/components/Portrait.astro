@@ -1,0 +1,44 @@
+---
+/*
+ * Professional portrait. Add `src/assets/portrait.{jpg,png,webp,avif}` to
+ * replace the placeholder; the image is optimized at build time.
+ */
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import { site } from '@/data/site';
+
+export interface Props {
+  class?: string | undefined;
+}
+
+const { class: className } = Astro.props;
+
+const images = import.meta.glob<{ default: ImageMetadata }>(
+  '/src/assets/portrait.{jpg,jpeg,png,webp,avif}',
+  { eager: true },
+);
+const portrait = Object.values(images)[0]?.default;
+---
+
+{
+  portrait ? (
+    <Image
+      src={portrait}
+      alt={site.portraitAlt}
+      widths={[176, 352]}
+      sizes="11rem"
+      loading="eager"
+      class:list={['aspect-[4/5] w-full object-cover', className]}
+    />
+  ) : (
+    <div
+      class:list={[
+        'hidden aspect-[4/5] w-full items-end border border-rule bg-paper-raised p-3 md:flex',
+        className,
+      ]}
+      aria-hidden="true"
+    >
+      <span class="label">Portrait</span>
+    </div>
+  )
+}

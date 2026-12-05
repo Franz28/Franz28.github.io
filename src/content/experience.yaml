@@ -1,0 +1,74 @@
+# Professional experience, from the most recent CV.
+
+- id: mercado-libre
+  period: 2026–present
+  sort: 2026.5
+  organization: Mercado Libre
+  role: Data Science Technical Leader, Applied Research
+  location: Montevideo, Uruguay (hybrid)
+  url: https://investor.mercadolibre.com/about-meli
+  points:
+    - Applied research on AI agents and recommender systems for large-scale e-commerce.
+    - Prompt optimization and agent substitution, with a focus on performance, generalization and robust evaluation.
+
+- id: aqmen
+  period: '2026'
+  sort: 2026
+  organization: Aqmen AI
+  role: AI Systems Engineer
+  location: United Kingdom (remote)
+  url: https://aqmen.ai
+  points:
+    - Designed agent-based LLM systems for market analysis and commercial due diligence, with evaluation frameworks for reliability and measurable performance.
+
+- id: strike
+  period: '2025'
+  sort: 2025
+  organization: Strike
+  role: Machine Learning Engineer
+  location: Montevideo, Uruguay (hybrid)
+  url: https://strike.sh/
+  points:
+    - Designed LLM-based autonomous penetration-testing agents capable of multi-step reasoning and tool use.
+    - Built reproducible benchmarks to analyze agent behavior, reasoning steps and failure modes.
+
+- id: ort-lecturer
+  period: 2025–present
+  sort: 2025.2
+  organization: Universidad ORT Uruguay
+  role: Lecturer, Artificial Intelligence
+  location: Montevideo, Uruguay
+  url: https://www.ort.edu.uy
+  points:
+    - Part-time teaching in the Artificial Intelligence department.
+
+- id: ort-associate-professor
+  period: 2021–2025
+  sort: 2021
+  organization: Universidad ORT Uruguay
+  role: Associate Professor and Academic Coordinator
+  location: Montevideo, Uruguay
+  url: https://www.ort.edu.uy
+  points:
+    - Co-directed the postgraduate program in Artificial Intelligence; taught Deep Learning, Intelligent Agents and Generative AI.
+    - Supervised or co-supervised 16 defended theses (8 master's, 8 undergraduate).
+
+- id: danalab
+  period: 2017–2024
+  sort: 2017.5
+  organization: DanaLab
+  role: Co-Founder and Partner
+  location: Montevideo, Uruguay
+  url: https://danalab.io
+  points:
+    - Co-founded and ran an AI consultancy delivering machine learning and generative AI solutions for clients in agritech, finance and analytics.
+
+- id: ort-research-assistant
+  period: 2017–2021
+  sort: 2017
+  organization: Universidad ORT Uruguay
+  role: Research Assistant
+  location: Montevideo, Uruguay
+  url: https://www.ort.edu.uy
+  points:
+    - Research on explainable AI and model extraction from neural networks, published in peer-reviewed venues.

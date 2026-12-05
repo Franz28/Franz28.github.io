@@ -1,0 +1,19 @@
+# Research visits and collaborations.
+
+- id: verimag
+  period: 2018, 2022
+  sort: 2022
+  title: Visiting researcher, VERIMAG, Université Grenoble Alpes
+  detail: CyPhAI project. Presented work on regular inference over recurrent neural networks and active learning of PDFA.
+
+- id: porto-lsts
+  period: 2019–2020
+  sort: 2019.9
+  title: Visiting researcher, Underwater Systems and Technology Laboratory (LSTS), Faculty of Engineering, University of Porto
+  detail: Design, development, deployment and field testing of prototype systems for automatic early fault detection in autonomous underwater vehicles.
+
+- id: paris
+  period: 2018, 2022
+  sort: 2021.9
+  title: Visiting researcher, Université Paris Diderot and LINCS, Paris
+  detail: Presented work on regular inference over recurrent neural networks and active learning of PDFA.

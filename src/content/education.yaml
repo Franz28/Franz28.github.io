@@ -1,0 +1,48 @@
+# Education. Degrees and theses from CVUy; translations of Spanish titles in `thesisTranslation`.
+
+- id: phd
+  period: 2020–2024
+  sort: 2024
+  degree: PhD in Informatics (Honor Mention)
+  institution: Universidad de la República – PEDECIBA
+  thesis: Active Learning of Regular Languages as an Approach to Neural Language Models Verification
+  supervisor: Sergio Yovine
+  note: Best PhD Thesis in Informatics 2025 (PEDECIBA); First Place, PhD Thesis 2024 (ANIU).
+
+- id: masters
+  period: 2017–2019
+  sort: 2019
+  degree: Master in Engineering (Artificial Intelligence and Machine Learning)
+  institution: Universidad ORT Uruguay
+  thesis: Regular Inference over Recurrent Neural Networks as a Method for Black Box Explainability
+  supervisor: Sergio Yovine
+  note: Best Master of Engineering Thesis 2019 (Ministry of Education and Culture); First Place 2020 (ANIU).
+
+- id: big-data-diploma
+  period: 2017–2018
+  sort: 2018
+  degree: Specialization Diploma in Big Data Analytics
+  originalDegree: Diploma de Especialización en Analítica de Big Data
+  institution: Universidad ORT Uruguay
+
+- id: systems-engineering
+  period: 2012–2017
+  sort: 2017
+  degree: Systems Engineering
+  originalDegree: Ingeniería en Sistemas
+  institution: Universidad ORT Uruguay
+  thesis: Autenticación pasiva y continua basada en el comportamiento
+  thesisTranslation: Passive and continuous behavior-based authentication
+  supervisor: Martín Solari
+  note: First Place, Undergraduate Projects 2017 (ANIU); Academic Performance Award (Universidad ORT Uruguay).
+
+- id: software-engineering
+  period: 2012–2016
+  sort: 2016
+  degree: Bachelor in Software Engineering
+  originalDegree: Licenciatura en Ingeniería de Software
+  institution: Universidad ORT Uruguay
+  thesis: Mejora de la eficiencia de KNN utilizando programación paralela en F#
+  thesisTranslation: Improving the efficiency of k-nearest neighbors through parallel programming in F#
+  supervisor: Sergio Yovine
+  note: Academic Performance Award (Universidad ORT Uruguay).

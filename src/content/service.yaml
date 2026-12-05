@@ -1,0 +1,109 @@
+# Academic service. `highlight: true` entries appear on the homepage.
+# category: leadership | committee | review | evaluation | examination | community
+
+# Conference committees ---------------------------------------------------------
+- id: icgi-steering-committee
+  category: committee
+  period: 2025–present
+  sort: 2025
+  title: Steering Committee, International Conference on Grammatical Inference (ICGI)
+  highlight: true
+
+- id: learnaut-organizing-committee
+  category: committee
+  period: 2024, 2027
+  sort: 2027
+  title: Organizing Committee, LearnAut (Learning and Automata workshop)
+  detail: 2024 edition co-located with ICALP 2024 in Tallinn; 2027 edition in preparation.
+  highlight: true
+
+# Peer review -------------------------------------------------------------------
+- id: review-scientific-reports
+  category: review
+  period: '2026'
+  sort: 2026
+  title: Reviewer, Scientific Reports
+  detail: Springer Nature
+
+- id: review-machine-learning
+  category: review
+  period: '2024'
+  sort: 2024
+  title: Reviewer, Machine Learning
+  detail: Springer
+
+# Evaluation committees -----------------------------------------------------------
+- id: khipu-evaluation-2026
+  category: evaluation
+  period: '2026'
+  sort: 2026
+  title: Evaluation Committee, KHIPU
+  detail: Latin American Meeting in Artificial Intelligence; review of applications for KHIPU 2027, São Paulo
+
+- id: anii-postgraduate-scholarships-2025
+  category: evaluation
+  period: '2025'
+  sort: 2025.1
+  title: Evaluation Committee, National Postgraduate Scholarships Program 2025
+  detail: National Agency for Research and Innovation (ANII)
+
+- id: anii-fmv-2025
+  category: evaluation
+  period: '2025'
+  sort: 2025
+  title: Evaluation Committee, Fondo María Viñas – Engineering and Technology
+  detail: National Agency for Research and Innovation (ANII)
+
+- id: aniu-postgraduate-awards-2023
+  category: evaluation
+  period: '2023'
+  sort: 2023
+  title: Evaluator, Postgraduate Project Awards
+  detail: National Academy of Engineering of Uruguay (ANIU)
+
+- id: aniu-undergraduate-awards-2022
+  category: evaluation
+  period: '2022'
+  sort: 2022
+  title: Evaluator, Undergraduate Project Awards
+  detail: National Academy of Engineering of Uruguay (ANIU)
+
+- id: anii-engineering-fund-2020
+  category: evaluation
+  period: '2020'
+  sort: 2020
+  title: Project Evaluation Committee, Fondo de Fomento a las Ingenierías
+  detail: ANII – Engineering Innovation Center (Centro de Innovación en Ingeniería)
+
+# Thesis examination --------------------------------------------------------------
+- id: thesis-examination-ort
+  category: examination
+  period: 2021–present
+  sort: 2021
+  title: Thesis examination committees, Universidad ORT Uruguay
+  detail: Examiner for master's and undergraduate theses in the Master in Big Data, Master in Engineering and Systems Engineering programs.
+
+# Academic leadership -------------------------------------------------------------
+- id: ort-postgraduate-ai-program
+  category: leadership
+  period: 2021–2025
+  sort: 2021
+  title: Co-director, postgraduate program in Artificial Intelligence, Universidad ORT Uruguay
+  detail: Planning and coordination of graduate courses, curriculum design and content updates across specialization and master's programs.
+  highlight: true
+
+- id: ort-ai-research-group
+  category: leadership
+  period: 2017–2025
+  sort: 2017
+  title: Development of the Artificial Intelligence and Big Data area, Universidad ORT Uruguay
+  detail: Took part in creating the university's Artificial Intelligence research group, with graduate students working on machine learning, explainability and model verification.
+
+# Community -----------------------------------------------------------------------
+- id: connectia
+  category: community
+  period: 2023–present
+  sort: 2023
+  title: Co-organizer, ConnectIA
+  detail: Annual national conference on artificial intelligence and data science, organized with the Data Science UY community, bringing together researchers, practitioners and companies.
+  highlight: true

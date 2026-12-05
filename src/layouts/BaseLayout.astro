@@ -1,0 +1,41 @@
+---
+import '@fontsource-variable/source-serif-4/opsz.css';
+import '@fontsource-variable/source-serif-4/opsz-italic.css';
+import '@fontsource-variable/inter/wght.css';
+import '@/styles/global.css';
+
+import BaseHead, { type Props as HeadProps } from '@/components/BaseHead.astro';
+import Container from '@/components/Container.astro';
+import Footer from '@/components/Footer.astro';
+import Header from '@/components/Header.astro';
+import ThemeScript from '@/components/ThemeScript.astro';
+import { site } from '@/data/site';
+
+export type Props = HeadProps;
+
+const props = Astro.props;
+---
+
+<!doctype html>
+<html lang={site.lang}>
+  <head>
+    <ThemeScript />
+    <BaseHead {...props} />
+    <slot name="head" />
+  </head>
+  <body class="flex min-h-dvh flex-col bg-paper text-ink">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-paper focus:px-4 focus:py-2 focus:font-sans focus:text-sm focus:text-ink focus:outline-2 focus:outline-accent"
+    >
+      Skip to content
+    </a>
+    <Header />
+    <main id="main" class="flex-1">
+      <Container>
+        <slot />
+      </Container>
+    </main>
+    <Footer />
+  </body>
+</html>
