@@ -3,17 +3,17 @@
 - id: khipu-2025
   period: '2025'
   sort: 2025
-  title: Poster presentation, KHIPU 2025
-  detail: Latin American Meeting in Artificial Intelligence, Pontificia Universidad Católica de Chile, Santiago, Chile
+  title: Analyzing Constrained LLM through PDFA-Learning
+  detail: Poster, KHIPU 2025 (Latin American Meeting in Artificial Intelligence), Pontificia Universidad Católica de Chile, Santiago, Chile
 
 - id: khipu-2023
   period: '2023'
   sort: 2023
-  title: Poster presentation, KHIPU 2023
-  detail: Latin American Meeting in Artificial Intelligence, Faculty of Engineering, Universidad de la República, Montevideo, Uruguay
+  title: Active Learning of PDFA from Neural Language Models
+  detail: Poster, KHIPU 2023 (Latin American Meeting in Artificial Intelligence), Faculty of Engineering, Universidad de la República, Montevideo, Uruguay
 
 - id: khipu-2019
   period: '2019'
   sort: 2019
-  title: Poster presentation, KHIPU 2019
-  detail: Latin American Meeting in Artificial Intelligence, Faculty of Engineering, Universidad de la República, Montevideo, Uruguay
+  title: Regular Inference over Recurrent Neural Networks as a Method for Black Box Explainability
+  detail: Poster, KHIPU 2019 (Latin American Meeting in Artificial Intelligence), Faculty of Engineering, Universidad de la República, Montevideo, Uruguay
