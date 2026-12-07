@@ -1,7 +1,6 @@
 ---
 title: Privacy-Preserving Machine Learning
 summary: Differential privacy for machine learning on sensitive and sequential data, including private aggregation of model ensembles and privatization methods that preserve analytical utility.
-principal: false
 order: 4
 ---
 

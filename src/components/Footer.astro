@@ -10,18 +10,19 @@ const year = new Date().getFullYear();
     class="flex flex-col gap-4 py-8 font-sans text-xs text-ink-subtle sm:flex-row sm:items-center sm:justify-between"
   >
     <p>&copy; {year} {site.name}</p>
-    {
-      profiles.length > 0 && (
-        <ul class="flex flex-wrap gap-x-5 gap-y-2" aria-label="Profiles">
-          {profiles.map((profile) => (
-            <li>
-              <a href={profile.href} class="transition-colors hover:text-ink" rel="me">
-                {profile.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      )
-    }
+    <ul class="flex flex-wrap gap-x-5 gap-y-2" aria-label="Contact and profiles">
+      <li>
+        <a href={`mailto:${site.email}`} class="transition-colors hover:text-ink">Email</a>
+      </li>
+      {
+        profiles.map((profile) => (
+          <li>
+            <a href={profile.href} class="transition-colors hover:text-ink" rel="me">
+              {profile.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
   </Container>
 </footer>

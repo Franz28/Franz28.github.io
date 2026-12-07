@@ -18,6 +18,8 @@ const { title, translatedTitle, authors, venue, venueShort, details, year, note,
 const resolvedLinks = resolveLinks(links);
 const Heading = headingLevel;
 const isSelf = (author: string) => authorAliases.includes(author);
+const mentionsYear = (text: string) => text.includes(String(year));
+const shortVenue = venueShort ?? venue;
 ---
 
 <article id={anchor ? publication.id : undefined} class="scroll-mt-8 py-5 first:pt-0 last:pb-0">
@@ -39,14 +41,17 @@ const isSelf = (author: string) => authorAliases.includes(author);
     {
       compact ? (
         <>
-          <span class="italic">{venueShort ?? venue}</span>, {year}
+          <span class="italic">{shortVenue}</span>
+          {!mentionsYear(shortVenue) && `, ${year}`}
         </>
       ) : (
         <>
           <span class="italic">{venue}</span>
           {details
-            ? `. ${details}${details.includes(String(year)) ? '' : ` ${year}.`}`
-            : `, ${year}.`}
+            ? `. ${details}${mentionsYear(details) || mentionsYear(venue) ? '' : ` ${year}.`}`
+            : mentionsYear(venue)
+              ? '.'
+              : `, ${year}.`}
         </>
       )
     }

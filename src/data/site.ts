@@ -15,6 +15,7 @@ export const site = {
   positioning: 'Machine Learning, Formal Methods, and Trustworthy AI',
   statement: 'Understanding and verifying neural systems.',
   location: 'Montevideo, Uruguay',
+  email: 'franz.mayr.ojeda@gmail.com',
   portraitAlt: 'Portrait of Franz Mayr',
   description:
     'Franz Mayr, PhD — AI researcher in machine learning, formal methods and trustworthy AI, working on understanding and verifying neural systems.',
